@@ -22,6 +22,11 @@ const comparisonData = [
     others: "A project manager and a team",
     us: "The founder, Elliott Cuthbert",
   },
+  {
+    feature: "When ads start",
+    others: "Ads first. Leads slip through.",
+    us: "The systems go in before the first ad, so no lead from an ad slips through",
+  },
 ];
 
 export const Comparison: React.FC = () => {

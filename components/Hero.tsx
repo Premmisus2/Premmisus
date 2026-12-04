@@ -28,10 +28,9 @@ export const Hero: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="inline-flex items-center gap-2 px-3 py-1 rounded-sm border border-accent/30 bg-accent/5 backdrop-blur-sm mb-8"
+          className="mb-8"
         >
-          <span className="w-1.5 h-1.5 rounded-full bg-accent animate-[pulse_1.5s_infinite]" />
-          <span className="text-xs font-mono text-accent tracking-widest uppercase">Built for Canadian Trades Businesses</span>
+          <span className="text-sm font-sans text-text-secondary">Built for Canadian trades businesses</span>
         </motion.div>
 
         <div className="flex flex-col items-center text-center mb-8 w-full">

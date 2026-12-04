@@ -47,10 +47,6 @@ export const Methodology: React.FC = () => {
                   <p className="text-text-secondary font-mono leading-relaxed mb-8 text-base md:text-lg">
                     Four systems running behind your website, day and night. Set up once for your trade, then working while you're on the job.
                   </p>
-                  <div className="hidden lg:flex items-center gap-2 text-accent font-mono text-xs uppercase tracking-wider opacity-80">
-                    <span className="w-2 h-2 bg-accent rounded-full animate-pulse"></span>
-                    System Active
-                  </div>
                 </SectionWrapper>
             </div>
           </div>

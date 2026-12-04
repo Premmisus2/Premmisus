@@ -6,7 +6,6 @@ import { Methodology } from './components/Methodology';
 import { Services } from './components/Services';
 import { Comparison } from './components/Comparison';
 import { FAQ } from './components/FAQ';
-import { Testimonials } from './components/Testimonials';
 import { Qualifier } from './components/Qualifier';
 import { Footer } from './components/Footer';
 import { Chatbot } from './components/Chatbot';
@@ -40,7 +39,7 @@ function HomePage() {
         <Services />
         <Comparison />
         <FAQ />
-        <Testimonials />
+        {/* Testimonials off 2026-12-04 (Elliott): back with real client quotes only. */}
         <Qualifier />
         <Footer />
       </div>
