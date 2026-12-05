@@ -165,7 +165,7 @@ export const TextInfoPage: React.FC = () => {
               <Section title="Contact us">
                 <p>
                   <strong className="text-white">Premmisus Inc.</strong><br />
-                  700 Osgoode Dr, London, ON N6E 2H1, Canada<br />
+                  700 Osgoode Dr, London, ON N6E 2G2, Canada<br />
                   <a href="tel:+12494682807" className="text-accent hover:underline">(249) 468-2807</a><br />
                   <a href="mailto:contact@premmisus.com" className="text-accent hover:underline">contact@premmisus.com</a><br />
                   <a href="https://premmisus.ca" className="text-accent hover:underline">premmisus.ca</a>
