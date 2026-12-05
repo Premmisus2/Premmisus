@@ -38,6 +38,10 @@
   ],
   "rewrites": [
     {
+      "source": "/t/:code",
+      "destination": "https://portal.premmisus.ca/api/t/:code"
+    },
+    {
       "source": "/((?!api/).*)",
       "destination": "/index.html"
     }
@@ -45,6 +49,15 @@
   "headers": [
     {
       "source": "/text",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/t/(.*)",
       "headers": [
         {
           "key": "X-Robots-Tag",
