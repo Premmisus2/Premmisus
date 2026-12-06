@@ -46,7 +46,7 @@ export const Footer: React.FC = () => {
           <div className="flex items-center gap-2">
             <Logo className="scale-75 origin-left" />
           </div>
-          <div className="flex flex-col md:flex-row items-center gap-2 md:gap-6 font-mono text-xs text-zinc-600">
+          <div className="flex flex-col md:flex-row items-center gap-2 md:gap-6 font-mono text-xs text-[#7C7C86]">
             <p>© {new Date().getFullYear()} Premmisus Inc. All rights reserved.</p>
             <p>700 Osgoode Dr, London, ON N6E 2G2, Canada</p>
             <a href="tel:+12494682807" className="whitespace-nowrap hover:text-accent transition-colors">(249) 468-2807</a>

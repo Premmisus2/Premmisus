@@ -1,6 +1,7 @@
 import React from 'react';
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
+import { usePageMeta } from '../lib/usePageMeta';
 
 // Client Agreement (Canada). Clients accept it by ticking the required box at
 // checkout, so this page IS the contract for every Canadian client.
@@ -22,15 +23,20 @@ const List: React.FC<{ children: React.ReactNode }> = ({ children }) => (
 );
 
 const Mail = () => (
-  <a href={`mailto:${EMAIL}`} className="text-accent hover:underline">{EMAIL}</a>
+  <a href={`mailto:${EMAIL}`} className="text-accent underline underline-offset-2">{EMAIL}</a>
 );
 
 export const ClientAgreementPage: React.FC = () => {
+  usePageMeta({
+    title: 'Client Agreement | Premmisus',
+    path: '/client-agreement',
+    description: 'The agreement that covers every Premmisus client: what we build, what you pay, how to cancel and who owns what.',
+  });
   return (
     <main className="bg-background text-text-primary relative min-h-screen">
       <Navbar />
 
-      <section className="px-6 pb-32" style={{ paddingTop: '160px' }}>
+      <section id="main-content" tabIndex={-1} className="outline-none px-6 pb-32" style={{ paddingTop: '160px' }}>
         <div className="max-w-3xl mx-auto">
 
           <div className="mb-16">
@@ -210,7 +216,7 @@ export const ClientAgreementPage: React.FC = () => {
                   We use your customer data only to run your service. We never sell it. It's stored with the service providers we
                   use to run your system, such as hosting, CRM and texting providers. We protect it with reasonable safeguards, and
                   we'll tell you if a security breach affects it, as the law requires. We handle it in line with Canadian privacy
-                  law, and our <a href="/privacy" className="text-accent hover:underline">Privacy Policy</a> explains more.
+                  law, and our <a href="/privacy" className="text-accent underline underline-offset-2">Privacy Policy</a> explains more.
                 </p>
               </Section>
 
@@ -267,7 +273,7 @@ export const ClientAgreementPage: React.FC = () => {
                   <li>Notices go by email: to the email you gave us at checkout, and to us at <Mail />.</li>
                   <li>
                     This agreement, your order and our{' '}
-                    <a href="/privacy" className="text-accent hover:underline">Privacy Policy</a> are the whole agreement between
+                    <a href="/privacy" className="text-accent underline underline-offset-2">Privacy Policy</a> are the whole agreement between
                     us about the service. They replace anything said before.
                   </li>
                 </List>

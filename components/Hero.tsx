@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from './Button';
-import { AnimatedLogos } from './AnimatedLogos';
 
 export const Hero: React.FC = () => {
   const pairs = [
@@ -20,7 +19,7 @@ export const Hero: React.FC = () => {
   }, []);
 
   return (
-    <section className="relative min-h-screen flex flex-col justify-center pt-24 md:pt-32 overflow-hidden">
+    <section id="main-content" tabIndex={-1} className="relative min-h-screen flex flex-col justify-center pt-24 md:pt-32 overflow-hidden outline-none">
       
       <div className="relative z-10 max-w-7xl mx-auto px-6 flex flex-col items-center text-center">
         
@@ -83,20 +82,6 @@ export const Hero: React.FC = () => {
         </motion.div>
       </div>
 
-      <motion.div
-         initial={{ opacity: 0 }}
-         animate={{ opacity: 1 }}
-         transition={{ duration: 1, delay: 0.5 }}
-      >
-        <div className="w-full py-6 mt-20 relative z-10">
-          <div className="text-center mb-4">
-             <span className="text-xs font-mono text-text-secondary uppercase tracking-[0.3em]">
-                Built With
-             </span>
-          </div>
-          <AnimatedLogos />
-        </div>
-      </motion.div>
     </section>
   );
 };

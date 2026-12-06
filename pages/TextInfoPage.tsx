@@ -14,6 +14,7 @@ import React, { useRef, useState } from 'react';
 import { Check, Loader2 } from 'lucide-react';
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
+import { usePageMeta } from '../lib/usePageMeta';
 import { useTurnstile, newRequestId, submitEnquiry, enquiryErrorMessage, turnstileWaitMessage, CONSENT_VERSION } from '../lib/enquiry';
 
 const Section: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => (
@@ -76,22 +77,29 @@ const CallMeBack: React.FC = () => {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      <input type="text" required placeholder="Your Name" autoComplete="name" className={inputClass}
+      <input
+        id="text-name" type="text" required placeholder="Your Name" autoComplete="name" className={inputClass}
         value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} />
-      <input type="tel" required placeholder="Phone Number" autoComplete="tel" className={inputClass}
+      <label htmlFor="text-name" className="sr-only">Your name</label>
+      <input
+        id="text-phone" type="tel" required placeholder="Phone Number" autoComplete="tel" className={inputClass}
         value={form.phone} onChange={e => setForm({ ...form, phone: e.target.value })} />
-      <input type="text" placeholder="Business Name (optional)" autoComplete="organization" className={inputClass}
+      <label htmlFor="text-phone" className="sr-only">Phone number</label>
+      <input
+        id="text-business" type="text" placeholder="Business Name (optional)" autoComplete="organization" className={inputClass}
         value={form.businessName} onChange={e => setForm({ ...form, businessName: e.target.value })} />
-      <select aria-label="Best time to call (optional)" className={inputClass}
+      <label htmlFor="text-business" className="sr-only">Business name (optional)</label>
+      <select id="text-besttime" className={inputClass}
         value={form.bestTime} onChange={e => setForm({ ...form, bestTime: e.target.value })}>
         <option value="">Best time to call (optional)</option>
         {BEST_TIMES.map(t => <option key={t} value={t}>{t}</option>)}
       </select>
+      <label htmlFor="text-besttime" className="sr-only">Best time to call (optional)</label>
       <div ref={turnstileRef} className="flex justify-center" />
       <p className="text-[11px] font-mono text-text-secondary leading-relaxed text-center px-2">
         By submitting, you agree we may contact you by phone or email about your inquiry. Submitting does not sign you up for text messages.{' '}
-        <a href="/privacy" className="text-accent hover:underline">Privacy Policy</a> ·{' '}
-        <a href="/terms" className="text-accent hover:underline">Terms</a>.
+        <a href="/privacy" className="text-accent underline underline-offset-2">Privacy Policy</a> ·{' '}
+        <a href="/terms" className="text-accent underline underline-offset-2">Terms</a>.
       </p>
       <button type="submit" disabled={isSubmitting}
         className="w-full bg-accent text-black font-mono font-bold uppercase tracking-wider p-4 hover:bg-white transition-colors flex justify-center items-center gap-2 disabled:opacity-70 neon-button">
@@ -103,11 +111,16 @@ const CallMeBack: React.FC = () => {
 };
 
 export const TextInfoPage: React.FC = () => {
+  usePageMeta({
+    title: 'Got a Text From Premmisus? | Premmisus',
+    path: '/text',
+    description: 'Who sent you a text from Premmisus, why, and how to stop further messages.', noindex: true,
+  });
   return (
     <main className="bg-background text-text-primary relative min-h-screen">
       <Navbar />
 
-      <section className="px-6 pb-32" style={{ paddingTop: '160px' }}>
+      <section id="main-content" tabIndex={-1} className="outline-none px-6 pb-32" style={{ paddingTop: '160px' }}>
         <div className="max-w-3xl mx-auto">
 
           <div className="mb-16">
@@ -154,9 +167,9 @@ export const TextInfoPage: React.FC = () => {
                 </p>
                 <p>
                   You can also email{' '}
-                  <a href="mailto:contact@premmisus.com" className="text-accent hover:underline">contact@premmisus.com</a>{' '}
+                  <a href="mailto:contact@premmisus.com" className="text-accent underline underline-offset-2">contact@premmisus.com</a>{' '}
                   or call{' '}
-                  <a href="tel:+12494682807" className="text-accent hover:underline">(249) 468-2807</a>{' '}
+                  <a href="tel:+12494682807" className="text-accent underline underline-offset-2">(249) 468-2807</a>{' '}
                   and ask to be removed. We act on every request within 10 business days at the latest,
                   as the law requires.
                 </p>
@@ -166,14 +179,14 @@ export const TextInfoPage: React.FC = () => {
                 <p>
                   <strong className="text-white">Premmisus Inc.</strong><br />
                   700 Osgoode Dr, London, ON N6E 2G2, Canada<br />
-                  <a href="tel:+12494682807" className="text-accent hover:underline">(249) 468-2807</a><br />
-                  <a href="mailto:contact@premmisus.com" className="text-accent hover:underline">contact@premmisus.com</a><br />
-                  <a href="https://premmisus.ca" className="text-accent hover:underline">premmisus.ca</a>
+                  <a href="tel:+12494682807" className="text-accent underline underline-offset-2">(249) 468-2807</a><br />
+                  <a href="mailto:contact@premmisus.com" className="text-accent underline underline-offset-2">contact@premmisus.com</a><br />
+                  <a href="https://premmisus.ca" className="text-accent underline underline-offset-2">premmisus.ca</a>
                 </p>
                 <p>
-                  How we handle information: <a href="/privacy" className="text-accent hover:underline">Privacy Policy</a>
+                  How we handle information: <a href="/privacy" className="text-accent underline underline-offset-2">Privacy Policy</a>
                   {' '}·{' '}
-                  <a href="/terms" className="text-accent hover:underline">Terms of Service</a>
+                  <a href="/terms" className="text-accent underline underline-offset-2">Terms of Service</a>
                 </p>
               </Section>
 

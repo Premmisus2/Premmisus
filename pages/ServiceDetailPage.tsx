@@ -1,15 +1,16 @@
 import React, { useEffect } from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
 
 import { motion } from 'framer-motion';
 import { serviceDetails } from '../data/serviceContent';
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
+import { usePageMeta } from '../lib/usePageMeta';
+import { NotFoundPage } from './NotFoundPage';
 
 export const ServiceDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
-  const navigate = useNavigate();
   const service = serviceDetails.find((s) => s.slug === slug);
 
   useEffect(() => {
@@ -17,11 +18,22 @@ export const ServiceDetailPage: React.FC = () => {
   }, [slug]);
 
   if (!service) {
-    navigate('/');
-    return null;
+    // An unknown service address gets the same "page not found" as any other unknown address
+    // (it used to bounce to the home page silently).
+    return <NotFoundPage />;
   }
 
-  const currentIndex = serviceDetails.findIndex((s) => s.slug === slug);
+  return <ServiceDetail service={service} />;
+};
+
+const ServiceDetail: React.FC<{ service: (typeof serviceDetails)[number] }> = ({ service }) => {
+  usePageMeta({
+    title: `${service.title} | Premmisus`,
+    path: `/services/${service.slug}`,
+    description: service.tagline,
+  });
+
+  const currentIndex = serviceDetails.findIndex((s) => s.slug === service.slug);
   const nextService = serviceDetails[currentIndex + 1] || null;
   const prevService = serviceDetails[currentIndex - 1] || null;
 
@@ -30,7 +42,7 @@ export const ServiceDetailPage: React.FC = () => {
       <Navbar />
 
       {/* Hero */}
-      <section className="relative pb-24 px-6 overflow-hidden" style={{ paddingTop: '200px' }}>
+      <section id="main-content" tabIndex={-1} className="outline-none relative pb-24 px-6 overflow-hidden" style={{ paddingTop: '200px' }}>
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[400px] bg-accent/5 blur-[120px] rounded-full pointer-events-none" />
 
         <div className="max-w-5xl mx-auto relative z-10">

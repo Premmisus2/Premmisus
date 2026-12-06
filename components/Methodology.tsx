@@ -92,7 +92,7 @@ export const Methodology: React.FC = () => {
                            </p>
 
                            <div className="mt-6 md:mt-8 flex items-center gap-2">
-                                <span className="text-[10px] font-mono text-accent/50 uppercase tracking-widest group-hover:text-accent transition-colors">
+                                <span className="text-[10px] font-mono text-accent/60 uppercase tracking-widest group-hover:text-accent transition-colors">
                                   System {step.id}
                                 </span>
                                 <div className="h-px flex-1 bg-white/5 group-hover:bg-accent/20 transition-colors" />

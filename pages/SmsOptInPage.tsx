@@ -17,6 +17,7 @@
 import React, { useState, useRef } from 'react';
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
+import { usePageMeta } from '../lib/usePageMeta';
 import { Loader2, CheckCircle2 } from 'lucide-react';
 import {
   useTurnstile, newRequestId, submitEnquiry, consentTextFrom, enquiryErrorMessage, turnstileWaitMessage, CONSENT_VERSION,
@@ -25,6 +26,11 @@ import {
 // Window.turnstile is already declared in types/turnstile.d.ts. Do not redeclare it.
 
 export const SmsOptInPage: React.FC = () => {
+  usePageMeta({
+    title: 'Text Messages | Premmisus',
+    path: '/sms-opt-in',
+    description: 'How Premmisus uses text messages, what you can opt in to, and how to stop them at any time.',
+  });
   const [formData, setFormData] = useState({ name: '', email: '', phone: '', businessName: '' });
   // Carrier rule (Twilio error 30913): marketing consent must never share a control with
   // informational consent. The A2P campaign was rejected twice on 2026-10-08/09. Since
@@ -68,7 +74,7 @@ export const SmsOptInPage: React.FC = () => {
     <main className="bg-background text-text-primary relative min-h-screen">
       <Navbar />
 
-      <section className="px-6 pb-32" style={{ paddingTop: '160px' }}>
+      <section id="main-content" tabIndex={-1} className="outline-none px-6 pb-32" style={{ paddingTop: '160px' }}>
         <div className="max-w-xl mx-auto">
 
           <div className="mb-10">
@@ -99,25 +105,33 @@ export const SmsOptInPage: React.FC = () => {
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <input
+                    id="smsoptin-name"
                     type="text" required placeholder="Full Name" className={inputClass}
                     value={formData.name}
                     onChange={e => setFormData({ ...formData, name: e.target.value })}
                   />
+                  <label htmlFor="smsoptin-name" className="sr-only">Full name</label>
                   <input
+                    id="smsoptin-email"
                     type="email" required placeholder="Email Address" className={inputClass}
                     value={formData.email}
                     onChange={e => setFormData({ ...formData, email: e.target.value })}
                   />
+                  <label htmlFor="smsoptin-email" className="sr-only">Email address</label>
                   <input
+                    id="smsoptin-phone"
                     type="tel" required placeholder="Phone Number" className={inputClass}
                     value={formData.phone}
                     onChange={e => setFormData({ ...formData, phone: e.target.value })}
                   />
+                  <label htmlFor="smsoptin-phone" className="sr-only">Phone number</label>
                   <input
+                    id="smsoptin-business"
                     type="text" placeholder="Business Name (optional)" className={inputClass}
                     value={formData.businessName}
                     onChange={e => setFormData({ ...formData, businessName: e.target.value })}
                   />
+                  <label htmlFor="smsoptin-business" className="sr-only">Business name (optional)</label>
 
                   {/* Informational-only SMS consent checkbox (carrier requirement, Twilio 30913).
                       The text below is quoted VERBATIM in the Twilio A2P campaign MessageFlow;
@@ -132,8 +146,8 @@ export const SmsOptInPage: React.FC = () => {
                     />
                     <span className="text-[11px] font-mono text-text-secondary leading-relaxed">
                       <span className="text-text-primary">Optional:</span> I agree to receive informational SMS messages from Premmisus Inc. at the number provided: call recaps, meeting confirmations and reminders. Messages may be sent by an automated system. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help at any time. Consent is not a condition of purchase. You must be 18 or older.{' '}
-                      <a href="/privacy" className="text-accent hover:underline">Privacy Policy</a> ·{' '}
-                      <a href="/terms" className="text-accent hover:underline">Terms &amp; Conditions</a>
+                      <a href="/privacy" className="text-accent underline underline-offset-2">Privacy Policy</a> ·{' '}
+                      <a href="/terms" className="text-accent underline underline-offset-2">Terms &amp; Conditions</a>
                     </span>
                   </label>
 
@@ -162,8 +176,8 @@ export const SmsOptInPage: React.FC = () => {
 
           <p className="mt-8 font-mono text-[11px] text-text-secondary text-center leading-relaxed">
             Premmisus Inc. · 700 Osgoode Dr, London, ON N6E 2G2, Canada<br />
-            <a href="tel:+12494682807" className="text-accent hover:underline">(249) 468-2807</a> ·{' '}
-            <a href="mailto:contact@premmisus.com" className="text-accent hover:underline">contact@premmisus.com</a>
+            <a href="tel:+12494682807" className="text-accent underline underline-offset-2">(249) 468-2807</a> ·{' '}
+            <a href="mailto:contact@premmisus.com" className="text-accent underline underline-offset-2">contact@premmisus.com</a>
           </p>
         </div>
       </section>

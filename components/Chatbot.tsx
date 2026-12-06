@@ -223,14 +223,14 @@ export const Chatbot: React.FC = () => {
           />
           <span className="text-[10px] font-mono text-text-secondary leading-relaxed">
             <span className="text-text-primary">Optional:</span> I agree to receive informational SMS messages from Premmisus Inc. at the number provided: call recaps, meeting confirmations and reminders. Messages may be sent by an automated system. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help at any time. Consent is not a condition of purchase. You must be 18 or older.{' '}
-            <a href="/privacy" className="text-accent hover:underline">Privacy Policy</a> ·{' '}
-            <a href="/terms" className="text-accent hover:underline">Terms &amp; Conditions</a>
+            <a href="/privacy" className="text-accent underline underline-offset-2">Privacy Policy</a> ·{' '}
+            <a href="/terms" className="text-accent underline underline-offset-2">Terms &amp; Conditions</a>
           </span>
         </label>
         <p className="text-[10px] font-mono text-text-secondary leading-relaxed">
           By submitting, you agree we may contact you by phone or email about your inquiry. Submitting does not sign you up for text messages.{' '}
-          <a href="/privacy" className="text-accent hover:underline">Privacy Policy</a> ·{' '}
-          <a href="/terms" className="text-accent hover:underline">Terms</a>.
+          <a href="/privacy" className="text-accent underline underline-offset-2">Privacy Policy</a> ·{' '}
+          <a href="/terms" className="text-accent underline underline-offset-2">Terms</a>.
         </p>
         <button
           onClick={() => sendCard(card)}

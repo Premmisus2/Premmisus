@@ -42,7 +42,11 @@
       "destination": "https://portal.premmisus.ca/api/t/:code"
     },
     {
-      "source": "/((?!api/).*)",
+      "source": "/(about|contact|privacy|terms|client-agreement|sms-opt-in|text)/?",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/services/([^/]+)/?",
       "destination": "/index.html"
     }
   ],

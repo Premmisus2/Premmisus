@@ -72,7 +72,7 @@ export const Services: React.FC = () => {
                       </div>
 
                       <div className="flex items-center gap-2 mt-auto">
-                        <span className={`text-[10px] font-mono uppercase tracking-widest transition-colors ${isPrimary ? 'text-accent' : 'text-accent/50 group-hover:text-accent'}`}>
+                        <span className={`text-[10px] font-mono uppercase tracking-widest transition-colors ${isPrimary ? 'text-accent' : 'text-accent/60 group-hover:text-accent'}`}>
                           {service.id === '01' ? 'Included' : 'Add-on'}
                         </span>
                         <div className={`h-px flex-1 transition-colors ${isPrimary ? 'bg-accent/20' : 'bg-white/5 group-hover:bg-accent/20'}`} />
@@ -125,7 +125,7 @@ export const Services: React.FC = () => {
                   </div>
 
                   <div className="flex items-center gap-2 mt-6 relative z-10">
-                    <span className="text-[10px] font-mono text-accent/50 uppercase tracking-widest group-hover:text-accent transition-colors">
+                    <span className="text-[10px] font-mono text-accent/60 uppercase tracking-widest group-hover:text-accent transition-colors">
                       {service.id === '01' ? 'Included' : 'Add-on'}
                     </span>
                     <div className="h-px flex-1 bg-white/5 group-hover:bg-accent/20 transition-colors" />

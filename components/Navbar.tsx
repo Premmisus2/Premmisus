@@ -62,6 +62,8 @@ export const Navbar: React.FC = () => {
           {/* Mobile Toggle */}
           <button
             className="md:hidden text-white"
+            aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={isMobileMenuOpen}
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
             {isMobileMenuOpen ? <X /> : <Menu />}

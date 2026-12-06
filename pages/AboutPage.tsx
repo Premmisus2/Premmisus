@@ -1,6 +1,7 @@
 import React from 'react';
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
+import { usePageMeta } from '../lib/usePageMeta';
 import { SectionWrapper } from '../components/SectionWrapper';
 
 const Stat: React.FC<{ value: string; label: string }> = ({ value, label }) => (
@@ -19,12 +20,17 @@ const Pillar: React.FC<{ number: string; title: string; body: string }> = ({ num
 );
 
 export const AboutPage: React.FC = () => {
+  usePageMeta({
+    title: 'About | Premmisus',
+    path: '/about',
+    description: 'Premmisus is a Canadian company based in London, Ontario, building the systems that catch the calls, leads and reviews trades businesses already get.',
+  });
   return (
     <main className="bg-background text-text-primary relative min-h-screen">
       <Navbar />
 
       {/* Hero */}
-      <section className="px-6 pb-24" style={{ paddingTop: '160px' }}>
+      <section id="main-content" tabIndex={-1} className="outline-none px-6 pb-24" style={{ paddingTop: '160px' }}>
         <SectionWrapper>
           <div className="max-w-4xl mx-auto">
             <h2 className="text-xs font-mono text-accent uppercase tracking-widest mb-6">About Premmisus</h2>

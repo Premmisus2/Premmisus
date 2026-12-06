@@ -1,6 +1,7 @@
 import React from 'react';
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
+import { usePageMeta } from '../lib/usePageMeta';
 
 const Section: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => (
   <div className="mb-10">
@@ -10,11 +11,16 @@ const Section: React.FC<{ title: string; children: React.ReactNode }> = ({ title
 );
 
 export const TermsPage: React.FC = () => {
+  usePageMeta({
+    title: 'Terms of Service | Premmisus',
+    path: '/terms',
+    description: 'The terms for using premmisus.ca and the Premmisus text message program.',
+  });
   return (
     <main className="bg-background text-text-primary relative min-h-screen">
       <Navbar />
 
-      <section className="px-6 pb-32" style={{ paddingTop: '160px' }}>
+      <section id="main-content" tabIndex={-1} className="outline-none px-6 pb-32" style={{ paddingTop: '160px' }}>
         <div className="max-w-3xl mx-auto">
 
           {/* Header */}
@@ -38,7 +44,7 @@ export const TermsPage: React.FC = () => {
               <Section title="1. Who We Are">
                 <p>
                   These Terms of Service ("Terms") govern your use of the website at{' '}
-                  <a href="https://premmisus.ca" className="text-accent hover:underline">premmisus.ca</a>{' '}
+                  <a href="https://premmisus.ca" className="text-accent underline underline-offset-2">premmisus.ca</a>{' '}
                   and your engagement with the services of Premmisus Inc. ("Premmisus," "we," "us"), a
                   corporation incorporated under the laws of Canada.
                 </p>
@@ -59,7 +65,7 @@ export const TermsPage: React.FC = () => {
                 <p>
                   By submitting a form on this website, you agree that Premmisus may contact you by phone or
                   email about your inquiry, in accordance with our{' '}
-                  <a href="/privacy" className="text-accent hover:underline">Privacy Policy</a>. Submitting a
+                  <a href="/privacy" className="text-accent underline underline-offset-2">Privacy Policy</a>. Submitting a
                   form does not sign you up for text messages. If you contact us through this website, we
                   text you (SMS) only if you tick the optional SMS checkbox on our forms, which covers
                   informational messages only: call recaps, meeting confirmations and reminders.
@@ -138,7 +144,7 @@ export const TermsPage: React.FC = () => {
                 <p>
                   <strong className="text-white">Premmisus Inc.</strong><br />
                   700 Osgoode Dr, London, ON N6E 2G2, Canada<br />
-                  <a href="mailto:contact@premmisus.com" className="text-accent hover:underline">contact@premmisus.com</a>
+                  <a href="mailto:contact@premmisus.com" className="text-accent underline underline-offset-2">contact@premmisus.com</a>
                 </p>
               </Section>
 

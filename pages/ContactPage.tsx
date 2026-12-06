@@ -4,9 +4,15 @@ import { Check, Loader2 } from 'lucide-react';
 import { useTurnstile, newRequestId, submitEnquiry, enquiryErrorMessage, turnstileWaitMessage, CONSENT_VERSION } from '../lib/enquiry';
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
+import { usePageMeta } from '../lib/usePageMeta';
 import { SectionWrapper } from '../components/SectionWrapper';
 
 export const ContactPage: React.FC = () => {
+  usePageMeta({
+    title: 'Contact | Premmisus',
+    path: '/contact',
+    description: 'Have a question for Premmisus? Email contact@premmisus.com or send us a message with the form.',
+  });
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -41,7 +47,7 @@ export const ContactPage: React.FC = () => {
     <main className="bg-background text-text-primary relative min-h-screen">
       <Navbar />
 
-      <section className="py-32 relative overflow-hidden" style={{ paddingTop: '160px' }}>
+      <section id="main-content" tabIndex={-1} className="outline-none py-32 relative overflow-hidden" style={{ paddingTop: '160px' }}>
         <SectionWrapper>
           <div className="max-w-2xl mx-auto px-6 relative z-10">
 
@@ -52,7 +58,7 @@ export const ContactPage: React.FC = () => {
               </h3>
               <p className="text-text-secondary font-mono max-w-md mx-auto">
                 Have a question? Reach us directly at{' '}
-                <a href="mailto:contact@premmisus.com" className="text-accent hover:underline">
+                <a href="mailto:contact@premmisus.com" className="text-accent underline underline-offset-2">
                   contact@premmisus.com
                 </a>{' '}
                 or use the form below.
@@ -80,7 +86,9 @@ export const ContactPage: React.FC = () => {
                     onSubmit={handleSubmit}
                     className="flex flex-col gap-4 relative z-10"
                   >
+                    <label htmlFor="contact-name" className="sr-only">Your name</label>
                     <input
+                      id="contact-name"
                       type="text"
                       required
                       placeholder="Your Name"
@@ -88,7 +96,9 @@ export const ContactPage: React.FC = () => {
                       value={formData.name}
                       onChange={e => setFormData({ ...formData, name: e.target.value })}
                     />
+                    <label htmlFor="contact-email" className="sr-only">Email address</label>
                     <input
+                      id="contact-email"
                       type="email"
                       required
                       placeholder="Email Address"
@@ -96,7 +106,9 @@ export const ContactPage: React.FC = () => {
                       value={formData.email}
                       onChange={e => setFormData({ ...formData, email: e.target.value })}
                     />
+                    <label htmlFor="contact-message" className="sr-only">Your message</label>
                     <textarea
+                      id="contact-message"
                       required
                       placeholder="Your message..."
                       rows={5}
@@ -132,7 +144,7 @@ export const ContactPage: React.FC = () => {
                     </p>
                     <p className="text-text-secondary font-mono text-xs mb-8">
                       You can also reach us directly at{' '}
-                      <a href="mailto:contact@premmisus.com" className="text-accent hover:underline">
+                      <a href="mailto:contact@premmisus.com" className="text-accent underline underline-offset-2">
                         contact@premmisus.com
                       </a>
                     </p>

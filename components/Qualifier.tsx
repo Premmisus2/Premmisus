@@ -117,7 +117,9 @@ export const Qualifier: React.FC = () => {
                   <p className="text-text-secondary font-mono mb-6 text-sm">
                     We work with all kinds of trades and service businesses.
                   </p>
+                  <label htmlFor="qualify-industry" className="sr-only">Your industry</label>
                   <input
+                    id="qualify-industry"
                     type="text"
                     placeholder="e.g. Painting, Fencing, Electrical..."
                     className="w-full bg-white/5 border border-white/10 p-4 font-mono text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-accent transition-colors mb-4"
@@ -152,7 +154,7 @@ export const Qualifier: React.FC = () => {
                         onClick={() => handleOptionClick(option)}
                         className="p-4 text-left border border-white/10 hover:border-accent hover:bg-white/5 hover:text-accent transition-all duration-200 font-mono text-sm text-text-secondary"
                       >
-                        <span className="mr-3 text-white/20">0{idx + 1}</span>
+                        <span className="mr-3 text-white/50">0{idx + 1}</span>
                         {option}
                       </button>
                     ))}
@@ -178,7 +180,9 @@ export const Qualifier: React.FC = () => {
                   
                   <form onSubmit={handleFormSubmit} className="space-y-4">
                     <div>
-                      <input 
+                      <label htmlFor="qualify-name" className="sr-only">Full name</label>
+                      <input
+                        id="qualify-name"
                         type="text" 
                         required
                         placeholder="Full Name" 
@@ -188,7 +192,9 @@ export const Qualifier: React.FC = () => {
                       />
                     </div>
                     <div>
-                      <input 
+                      <label htmlFor="qualify-email" className="sr-only">Email address</label>
+                      <input
+                        id="qualify-email"
                         type="email" 
                         required
                         placeholder="Email Address" 
@@ -198,7 +204,9 @@ export const Qualifier: React.FC = () => {
                       />
                     </div>
                     <div>
+                      <label htmlFor="qualify-phone" className="sr-only">Phone number</label>
                       <input
+                        id="qualify-phone"
                         type="tel"
                         required
                         placeholder="Phone Number"
@@ -208,7 +216,9 @@ export const Qualifier: React.FC = () => {
                       />
                     </div>
                     <div>
+                      <label htmlFor="qualify-business" className="sr-only">Business name</label>
                       <input
+                        id="qualify-business"
                         type="text"
                         required
                         placeholder="Business Name"
@@ -231,14 +241,14 @@ export const Qualifier: React.FC = () => {
                       />
                       <span className="text-[11px] font-mono text-text-secondary leading-relaxed">
                         <span className="text-text-primary">Optional:</span> I agree to receive informational SMS messages from Premmisus Inc. at the number provided: call recaps, meeting confirmations and reminders. Messages may be sent by an automated system. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help at any time. Consent is not a condition of purchase. You must be 18 or older.{' '}
-                        <a href="/privacy" className="text-accent hover:underline">Privacy Policy</a> ·{' '}
-                        <a href="/terms" className="text-accent hover:underline">Terms &amp; Conditions</a>
+                        <a href="/privacy" className="text-accent underline underline-offset-2">Privacy Policy</a> ·{' '}
+                        <a href="/terms" className="text-accent underline underline-offset-2">Terms &amp; Conditions</a>
                       </span>
                     </label>
                     <p className="text-[11px] font-mono text-text-secondary leading-relaxed text-center px-2">
                       By submitting, you agree we may contact you by phone or email about your inquiry. Submitting does not sign you up for text messages.{' '}
-                      <a href="/privacy" className="text-accent hover:underline">Privacy Policy</a> ·{' '}
-                      <a href="/terms" className="text-accent hover:underline">Terms</a>.
+                      <a href="/privacy" className="text-accent underline underline-offset-2">Privacy Policy</a> ·{' '}
+                      <a href="/terms" className="text-accent underline underline-offset-2">Terms</a>.
                     </p>
                     <button
                       type="submit"

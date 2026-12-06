@@ -17,9 +17,12 @@ import { SmsOptInPage } from './pages/SmsOptInPage';
 import { ContactPage } from './pages/ContactPage';
 import { AboutPage } from './pages/AboutPage';
 import { TextInfoPage } from './pages/TextInfoPage';
+import { NotFoundPage } from './pages/NotFoundPage';
+import { usePageMeta } from './lib/usePageMeta';
 
 function HomePage() {
   const location = useLocation();
+  usePageMeta({ title: 'Premmisus | Calls, Leads and Reviews for Canadian Trades', path: '/' });
 
   useEffect(() => {
     if (location.hash) {
@@ -50,6 +53,14 @@ function HomePage() {
 function App() {
   return (
     <BrowserRouter>
+      {/* First thing a keyboard user reaches; hidden until it has focus. Each page marks its
+          content start with id="main-content". */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-accent focus:text-black focus:font-mono focus:font-bold focus:text-sm focus:px-4 focus:py-3 focus:rounded-lg"
+      >
+        Skip to content
+      </a>
       <Chatbot />
       <Routes>
         <Route path="/" element={<HomePage />} />
@@ -61,6 +72,7 @@ function App() {
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/text" element={<TextInfoPage />} />
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </BrowserRouter>
   );
