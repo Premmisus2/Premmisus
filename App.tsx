@@ -17,6 +17,7 @@ import { SmsOptInPage } from './pages/SmsOptInPage';
 import { ContactPage } from './pages/ContactPage';
 import { AboutPage } from './pages/AboutPage';
 import { TextInfoPage } from './pages/TextInfoPage';
+import { startAnalytics, trackPage } from './lib/analytics';
 
 function HomePage() {
   const location = useLocation();
@@ -47,9 +48,18 @@ function HomePage() {
   );
 }
 
+// Google Analytics: off until VITE_GA4_ID is set (lib/analytics.ts).
+function PageViews() {
+  const location = useLocation();
+  useEffect(() => { startAnalytics(); }, []);
+  useEffect(() => { trackPage(location.pathname); }, [location.pathname]);
+  return null;
+}
+
 function App() {
   return (
     <BrowserRouter>
+      <PageViews />
       <Chatbot />
       <Routes>
         <Route path="/" element={<HomePage />} />

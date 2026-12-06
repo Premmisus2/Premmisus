@@ -6,6 +6,7 @@ import {
 } from '../lib/enquiry';
 import { PREMMISUS_CHATBOT_UI as ui } from '../chatbot/premmisus/ui';
 import type { ChatLeadDraft, ChatLeadStatus, ChatTurn } from '../chatbot/types';
+import { track } from '../lib/analytics';
 
 // The chat window (2026-10-25). It answers from the site's facts, can walk the quiz, and when a
 // visitor wants a call it shows their details on a card they can fix. Pressing Send posts the card
@@ -126,6 +127,7 @@ export const Chatbot: React.FC = () => {
   const sendMessage = async () => {
     const trimmed = input.trim();
     if (!trimmed || isLoading) return;
+    track('chat_message');
     const next: ChatItem[] = [...items, { kind: 'text', role: 'user', content: trimmed }];
     setItems(next);
     setInput('');
@@ -364,7 +366,7 @@ export const Chatbot: React.FC = () => {
       <motion.button
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
-        onClick={() => setIsOpen(prev => !prev)}
+        onClick={() => setIsOpen(prev => { if (!prev) track('chat_open'); return !prev; })}
         aria-label={isOpen ? 'Close chat' : 'Open chat'}
         className="w-14 h-14 rounded-2xl bg-accent text-black flex items-center justify-center shadow-lg neon-button"
         style={{ boxShadow: '0 0 24px rgba(0,240,255,0.35)' }}
