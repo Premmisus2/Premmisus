@@ -27,7 +27,7 @@
     },
     {
       "source": "/pay/presence",
-      "destination": "https://buy.stripe.com/8x2aEY6FLdlMfRwcas8AE03",
+      "destination": "https://buy.stripe.com/bJe3cw0hngxYaxc6Q88AE05",
       "permanent": false
     },
     {
